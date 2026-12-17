@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arpita Tiwari — AI, ML & Cloud Engineer</title>
+<meta name="claude:search" content="Personal portfolio of Arpita Tiwari, a B.Sc. IT student in Vadodara, India who builds deep learning, generative AI and Kubernetes cloud projects. Visitors can browse three projects in a tabbed viewer, skills, education and certifications, and contact her by email, GitHub or LinkedIn. Light, airy layout with a large name and cobalt accents; similar to a developer resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F7;--surface:#FFFFFF;--ink:#14213D;--muted:#4D5B73;--line:#D5DDE5;
+  --accent:#2740E8;--accent-ink:#FFFFFF;--mint:#12805F;--chip:#E6EBFF;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1626;--surface:#172036;--ink:#E8EDF7;--muted:#9AA8C2;--line:#2A3552;
+    --accent:#7B8CFF;--accent-ink:#0F1626;--mint:#4FD1A5;--chip:#232E52;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1626;--surface:#172036;--ink:#E8EDF7;--muted:#9AA8C2;--line:#2A3552;
+  --accent:#7B8CFF;--accent-ink:#0F1626;--mint:#4FD1A5;--chip:#232E52;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(1.25rem,5vw,2.5rem)}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+header.top nav{display:flex;gap:1.5rem;font-weight:500}
+header.top nav a{color:var(--muted);text-decoration:none}
+header.top nav a:hover{color:var(--ink)}
+.hero{padding:clamp(2.5rem,9vw,6rem) 0 clamp(2.5rem,7vw,4.5rem)}
+.hero h1{font:800 clamp(3.4rem,13vw,9rem)/.9 var(--display);letter-spacing:-.04em;margin:0 0 1.75rem}
+.hero h1 span{display:block;color:var(--accent)}
+.hero p.lead{font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.5;max-width:34ch;margin:0 0 2rem;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+section{padding:clamp(2.5rem,6vw,4.5rem) 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 2rem}
+.about{display:grid;gap:2rem;grid-template-columns:1fr}
+.about p{margin:0 0 1rem;max-width:62ch}
+.facts{display:grid;gap:1rem;align-content:start}
+.facts div{background:var(--surface);border-left:5px solid var(--mint);padding:1rem 1.25rem;border-radius:0 12px 12px 0}
+.facts b{display:block;font:700 1.15rem var(--display)}
+.facts small{color:var(--muted);font-size:.95rem}
+@media(min-width:800px){.about{grid-template-columns:1.5fr 1fr;gap:4rem}}
+.tabs{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1.5rem}
+.tab{flex:0 0 auto;font:500 1rem var(--body);padding:.65rem 1.1rem;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.panel{background:var(--surface);border-radius:20px;padding:clamp(1.25rem,4vw,2.5rem);display:none;border:1px solid var(--line)}
+.panel.on{display:block}
+.panel h3{font:700 clamp(1.4rem,3vw,1.9rem)/1.2 var(--display);margin:0 0 .5rem;letter-spacing:-.01em}
+.panel .tag{color:var(--mint);font-weight:500;margin:0 0 1.25rem}
+.panel ul{padding-left:1.2rem;margin:0 0 1.5rem;max-width:70ch}
+.panel li{margin-bottom:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0 0 1.25rem;list-style:none}
+.chips li{background:var(--chip);color:var(--ink);padding:.25rem .75rem;border-radius:8px;font-size:.92rem;margin:0}
+.skills{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.skills h3{font:700 1.15rem var(--display);margin:0 0 .6rem}
+.skills .chips li{background:transparent;border:1px solid var(--line)}
+.edu{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.edu h3{font:700 1.25rem var(--display);margin:0 0 .25rem}
+.edu p{margin:.25rem 0;color:var(--muted)}
+.edu ul{padding-left:1.2rem;margin:.5rem 0 0}
+.edu li{margin-bottom:.4rem}
+.contact{text-align:left}
+.contact a.mail{font:800 clamp(1.4rem,5.2vw,3.2rem)/1.1 var(--display);letter-spacing:-.03em;word-break:break-all;text-decoration:none;color:var(--accent)}
+.contact a.mail:hover{text-decoration:underline}
+footer{padding:2rem 0 3rem;color:var(--muted);border-top:1px solid var(--line);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:.35rem .9rem;font:inherit;cursor:pointer}
+@media(max-width:560px){header.top nav{gap:1rem;font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+@media(prefers-reduced-motion:no-preference){.hero h1 span{animation:rise .8s .1s both cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <strong style="font:700 1.1rem var(--display)">Arpita Tiwari</strong>
+    <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <h1>Arpita<span>Tiwari</span></h1>
+    <p class="lead">I build AI models, and the cloud platforms that run them.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="mailto:tiwariarpita6772@gmail.com">Email me</a>
+    </div>
+  </div>
+
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About</h2>
+    <div class="about">
+      <div>
+        <p>I’m an AI, machine learning and cloud engineer in training. I’ve trained deep learning models in TensorFlow and Keras, built generative AI tools with LLMs and retrieval-augmented generation (RAG), and shipped platforms on Docker and Kubernetes.</p>
+        <p>I like projects that connect the whole path: a model, an API around it, a dashboard on top, and monitoring once it’s live.</p>
+      </div>
+      <div class="facts">
+        <div><b>B.Sc. IT, Parul University</b><small>Minor in AIML · Cloud Computing specialization · 2027</small></div>
+        <div><b>Oracle Certified</b><small>Generative AI Professional, 2025</small></div>
+        <div><b>Vadodara, Gujarat</b><small>Open to internships and entry-level roles</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="h-proj">
+    <h2 id="h-proj">Projects</h2>
+    <div class="tabs" role="tablist" aria-label="Projects">
+      <button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="p0">CloudForge</button>
+      <button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">Sentinel Review</button>
+      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">AI Smart Tourist Guide</button>
+    </div>
+
+    <div class="panel on" role="tabpanel" id="p0" aria-labelledby="t0">
+      <h3>CloudForge</h3>
+      <p class="tag">Cloud application deployment and management platform</p>
+      <ul>
+        <li>Reads a ZIP file or GitHub repository, detects the framework, writes a multi-stage Dockerfile and deploys it as a Kubernetes Service.</li>
+        <li>Dashboard built with React 18, TypeScript and Tailwind CSS, backed by PostgreSQL and JWT login. It scales replicas, rolls back releases and streams live build logs over WebSockets.</li>
+        <li>Cluster monitoring with Prometheus and Grafana, GitHub Actions pipelines, and Celery and Redis workers for background builds.</li>
+      </ul>
+      <ul class="chips"><li>FastAPI</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>PostgreSQL</li><li>Docker</li><li>Kubernetes</li><li>Prometheus</li><li>Grafana</li><li>GitHub Actions</li><li>Celery</li><li>Redis</li></ul>
+      <a class="btn" href="https://github.com/Arpita-245">View on GitHub</a>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+      <h3>Sentinel Review</h3>
+      <p class="tag">AI code review and bug detection platform</p>
+      <ul>
+        <li>Combines LLMs with static code analysis to find bugs, security vulnerabilities, code smells and performance issues automatically.</li>
+        <li>Uses RAG over a vector database to write clear code explanations, suggest fixes and produce structured review reports, cutting manual review effort.</li>
+        <li>Connects to Git and GitHub through REST APIs, with a database and a CI/CD cloud deployment pipeline.</li>
+      </ul>
+      <ul class="chips"><li>Python</li><li>Generative AI</li><li>LLMs</li><li>NLP</li><li>RAG</li><li>Vector databases</li><li>REST APIs</li><li>CI/CD</li></ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <h3>AI Smart Tourist Guide</h3>
+      <p class="tag">Deep learning travel platform covering 40 Indian destinations</p>
+      <ul>
+        <li>Full-stack Flask app with user login, saved reviews and saved itineraries stored in SQLite.</li>
+        <li>Three trained models in TensorFlow and Keras: a 15-intent chatbot, a BiLSTM sentiment analyzer for reviews, and a MobileNetV2 classifier that recognizes landmark photos.</li>
+        <li>Hybrid recommender that blends Neural Collaborative Filtering with TF-IDF similarity, plus a haversine-based route planner for itineraries.</li>
+      </ul>
+      <ul class="chips"><li>Python</li><li>Flask</li><li>TensorFlow</li><li>Keras</li><li>BiLSTM</li><li>CNN</li><li>MobileNetV2</li><li>Scikit-learn</li><li>SQLite</li><li>Gunicorn</li></ul>
+      <a class="btn" href="https://github.com/Arpita-245">View on GitHub</a>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
+    <div class="skills">
+      <div><h3>AI and machine learning</h3><ul class="chips"><li>TensorFlow</li><li>Keras</li><li>Scikit-learn</li><li>CNN</li><li>BiLSTM</li><li>NLP</li><li>LLMs</li><li>RAG</li></ul></div>
+      <div><h3>Backend and frontend</h3><ul class="chips"><li>FastAPI</li><li>Flask</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>REST APIs</li><li>WebSockets</li><li>JWT</li></ul></div>
+      <div><h3>Cloud and DevOps</h3><ul class="chips"><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Prometheus</li><li>Grafana</li><li>GitHub Actions</li></ul></div>
+      <div><h3>Data and databases</h3><ul class="chips"><li>Pandas</li><li>NumPy</li><li>Matplotlib</li><li>Power BI</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Redis</li></ul></div>
+      <div><h3>Languages</h3><ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>SQL</li><li>R</li><li>TypeScript</li><li>HTML5</li><li>CSS3</li></ul></div>
+      <div><h3>Computer science</h3><ul class="chips"><li>Data structures and algorithms</li><li>OOP</li><li>DBMS</li><li>Operating systems</li><li>Networks</li><li>System design</li></ul></div>
+    </div>
+  </section>
+
+  <section id="education" aria-labelledby="h-edu">
+    <h2 id="h-edu">Education and certifications</h2>
+    <div class="edu">
+      <div>
+        <h3>Parul University, Vadodara</h3>
+        <p>B.Sc. Information Technology, 2024 to 2027 (expected)</p>
+        <p>Minor in AIML, specialization in Cloud Computing</p>
+      </div>
+      <div>
+        <h3>Certifications and achievements</h3>
+        <ul>
+          <li>Oracle Cloud Infrastructure 2025: Certified Generative AI Professional</li>
+          <li>NPTEL: Programming in Java</li>
+          <li>Google Cloud Essentials: completion badge</li>
+          <li>PU Code Hackathon 3.0: participant</li>
+          <li>Built and deployed a student management system with Flask, Gunicorn and Render</li>
+          <li>Built a RAG chatbot with LLMs, vector search and REST APIs</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Let’s talk</h2>
+    <p style="margin:0 0 1.25rem;max-width:50ch">I’m looking for internships and entry-level roles in AI, machine learning and cloud engineering. The fastest way to reach me is email.</p>
+    <p style="margin:0 0 1.5rem"><a class="mail" href="mailto:tiwariarpita6772@gmail.com">tiwariarpita6772@gmail.com</a></p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/Arpita-245">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/arpita-tiwari-a6610b224">LinkedIn</a>
+      <a class="btn" href="tel:+917880299627">+91 78802 99627</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <span>Arpita Tiwari</span>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme">Switch theme</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('.tab'));
+  function show(i){
+    tabs.forEach(function(t,j){
+      var on=i===j,p=document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;
+      p.classList.toggle('on',on);p.hidden=!on;
+    });
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(i)});
+    t.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+      if(n===null)return;n=(n+tabs.length)%tabs.length;show(n);tabs[n].focus();
+    });
+  });
+  var root=document.documentElement,btn=document.getElementById('theme');
+  btn.addEventListener('click',function(){
+    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme=dark?'light':'dark';
+  });
+})();
+</script>
+</body>
+</html>
